@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <title>Даалгаврын сан</title>
+    <style>
+       <style>
+    /* Вэб сайтын ерөнхий харагдац - Зөөлөн градиент өнгө */
+    body {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Үндсэн хайрцаг - Орж ирэх хөдөлгөөнтэй */
+    .container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        text-align: center;
+        max-width: 450px;
+        width: 90%;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { 
+        color: #2d3436; 
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p { color: #636e72; font-size: 14px; }
+
+    /* Жагсаалтын загвар */
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 25px 0;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    li {
+       li {
+    background: white;
+    margin: 12px 0;
+    padding: 15px;
+    border-left: 6px solid #6c5ce7;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Энэ мөр текстийг зүүн талд, товчийг баруун талд нь шахна */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Устгах товчны загвар */
+.delete-btn {
+    background: #ff7675;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover {
+    background: #d63031;
+}
+    }
+
+    /* Хулгана очиход томорч, сүүдэр нэмэгдэнэ */
+    li:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        background: #f8f9fa;
+    }
+
+    /* Гоё товчлуур */
+    button {
+        background: linear-gradient(to right, #6c5ce7, #a29bfe);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        width: 100%;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 25px rgba(108, 92, 231, 0.4);
+    }
+
+    button:active {
+        transform: translateY(-1px);
+    }
+
+    /* Scrollbar-ыг гоё болгох */
+    ul::-webkit-scrollbar { width: 5px; }
+    ul::-webkit-scrollbar-thumb { background: #dfe6e9; border-radius: 10px; }
+</style>
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Даалгаврын сан</h1>
+        <p>Багш, сурагчдын холбоос</p>
+        
+        <hr>
+
+        <h3>Өнөөдрийн даалгаврууд:</h3>
+        <ul>
+            <li>📝 Математик - 10-р хуудас</li>
+            <li>📖 Монгол хэл - Эссэ бичих</li>
+        </ul>
+<button>Шинэ даалгавар нэмэх</button>
+</div>
+
+<script>
+    const button = document.querySelector('button');
+    const list = document.querySelector('ul');
+    let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+    tasks.forEach((task, index) => addTaskToDOM(task, index));
+
+    button.onclick = function() {
+        let text = prompt("Шинэ даалгавар оруулна уу:");
+        if (text) {
+            let task = "📌 " + text;
+            tasks.push(task);
+            saveAndRender();
+        }
+    };
+
+    function addTaskToDOM(task, index) {
+        let newItem = document.createElement('li');
+        newItem.innerHTML = `
+            <span>${task}</span>
+            <button class="delete-btn" onclick="deleteTask(${index})">Устгах</button>
+        `;
+        list.appendChild(newItem);
+    }
+
+    function deleteTask(index) {
+        tasks.splice(index, 1); // Сонгосон даалгаврыг хасах
+        saveAndRender();
+    }
+
+    function saveAndRender() {
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+        list.innerHTML = ""; // Жагсаалтыг цэвэрлээд дахин зурах
+        tasks.forEach((task, index) => addTaskToDOM(task, index));
+    }
+</script>
+
+</body>
+</html>
